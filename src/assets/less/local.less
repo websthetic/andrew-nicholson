@@ -289,23 +289,15 @@
 
 @media only screen and (min-width: 0px) {
 
-    #brand-statement-wrapper {
-        height: 350vh;
-        position: relative;
-        background: var(--dark);
-    }
-
     #brand-statement {
-        position: sticky;
-        top: 0;
-        height: 100svh;
+        min-height: 100svh;
         background: var(--dark);
         overflow: hidden;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        padding: clamp(1.5rem, 3vw, 2.5rem) (20/16rem) clamp(1.5rem, 3vw, 2.5rem);
+        padding: clamp(3.75rem, 7.82vw, 6.25rem) (20/16rem) clamp(3rem, 5vw, 4rem);
         text-align: center;
 
         .cs-headline {
@@ -316,22 +308,17 @@
             letter-spacing: -0.01em;
             margin: 0 auto clamp(3rem, 5vw, 4rem);
             max-width: (880/16rem);
+            color: var(--headerColor);
+            text-wrap: balance;
+        }
 
-            .cs-word {
-                display: inline;
-                color: rgba(255, 255, 255, 0.12);
-                transition: color 0.35s ease;
-                white-space: pre-wrap;
-
-                &.cs-lit {
-                    color: var(--headerColor);
-                }
-            }
-
-            .cs-word-space {
-                display: inline;
-                white-space: pre-wrap;
-            }
+        .cs-marquee-label {
+            display: block;
+            font-size: (12/16rem);
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: rgba(240, 237, 232, 0.5);
         }
 
         .cs-marquee-wrapper {
@@ -434,8 +421,6 @@
 @media only screen and (min-width: 48rem) {
 
     #brand-statement {
-        padding: clamp(3.75rem, 7.82vw, 6.25rem) (20/16rem) clamp(3rem, 5vw, 4rem);
-
         .cs-marquee-track {
             gap: (40/16rem);
         }
@@ -484,7 +469,7 @@
 
     .cs-pillar-card-img {
         width: 100%;
-        aspect-ratio: 16 / 9;
+        aspect-ratio: 3 / 4;
         border-radius: (10/16rem);
         overflow: hidden;
         margin-bottom: 1.25rem;

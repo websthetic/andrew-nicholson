@@ -391,42 +391,24 @@
         });
     }
 
-    /* ── 2. Word splitting ── */
-    const headline = document.getElementById("cs-brand-headline");
-    if (!headline) return;
-
-    const fullText = "Built through years of discipline in sport and expanded through a thoughtful approach to business. Defined by a lasting commitment to impact, community, and opportunities beyond the game.";
-
-    fullText.split(/(\s+)/).forEach(function (token) {
-        const span = document.createElement("span");
-        span.className = token.trim() === "" ? "cs-word-space" : "cs-word";
-        span.textContent = token;
-        headline.appendChild(span);
-    });
-
-    /* ── 3. ScrollTrigger ── */
-    const wrapper = document.getElementById("brand-statement-wrapper");
-    const words   = document.querySelectorAll("#cs-brand-headline .cs-word");
-
-    if (!wrapper || !words.length) return;
-
-    if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") {
-        console.warn("brand-statement.js: GSAP or ScrollTrigger not loaded.");
-        return;
-    }
+    /* ── 2. Entrance reveal ── */
+    const section = document.getElementById("brand-statement");
+    if (!section) return;
+    if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     gsap.registerPlugin(ScrollTrigger);
 
-    ScrollTrigger.create({
-        trigger : wrapper,
-        start   : "top top",
-        end     : "bottom bottom",
-        scrub   : 0.6,
-        onUpdate: function (self) {
-            var litCount = Math.round(self.progress * words.length);
-            for (var i = 0; i < words.length; i++) {
-                words[i].classList.toggle("cs-lit", i < litCount);
-            }
+    gsap.from(section.querySelectorAll("[data-reveal]"), {
+        opacity : 0,
+        y       : 24,
+        duration: 0.9,
+        stagger : 0.15,
+        ease    : "power2.out",
+        scrollTrigger: {
+            trigger: section,
+            start  : "top 75%",
+            once   : true
         }
     });
 
